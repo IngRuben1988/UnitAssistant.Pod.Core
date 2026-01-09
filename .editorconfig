@@ -1,0 +1,42 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+end_of_line = lf
+
+[*.{cs,csx}]
+# Reglas de C#
+indent_size = 4
+
+# Preferencias de lenguaje (C#)
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+
+# Reglas de Nomenclatura (Naming conventions)
+# Interfaces deben empezar con 'I'
+dotnet_naming_rule.interface_should_be_begotten_with_i.severity = suggestion
+dotnet_naming_rule.interface_should_be_begotten_with_i.symbols = interface_symbols
+dotnet_naming_rule.interface_should_be_begotten_with_i.style = prefix_i
+
+dotnet_naming_symbols.interface_symbols.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+# Usar PascalCase para clases y métodos
+dotnet_naming_rule.types_and_methods_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.types_and_methods_should_be_pascal_case.symbols = types_and_methods
+dotnet_naming_rule.types_and_methods_should_be_pascal_case.style = pascal_case_style
+
+dotnet_naming_symbols.types_and_methods.applicable_kinds = class, struct, method, property
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+
+# Organizar Usings
+dotnet_separate_import_directive_groups = true
+dotnet_sort_system_directives_first = true
+
+[*.md]
+trim_trailing_whitespace = false
